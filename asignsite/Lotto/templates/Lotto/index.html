@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>로또 번호 선택</title>
+
+    <style>
+        .number-box {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .number-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <form method="post">
+        {% csrf_token %}
+        <h1>로또 번호 선택</h1>
+        <div class="number-box">
+            <div class="number-item">
+                <h3>첫 번째 숫자</h3>
+                <select name = "num1">
+                    {% for num in ltnum %}
+                        <option value ="{{num}}" {% if num == selectedNums.0 %}selected{% endif %}>
+                            {{num}}
+                        </option>
+                    {% endfor %}   
+                </select>
+            </div>
+            <div class="number-item">
+                <h3>두 번째 숫자</h3>
+                <select name = "num2">
+                    {% for num in ltnum %}
+                        <option value ="{{num}}" {% if num == selectedNums.1 %}selected{% endif %}>
+                            {{num}}
+                        </option>
+                    {% endfor %}   
+                </select>
+            </div>
+            <div class="number-item">
+                <h3>세 번째 숫자</h3>
+                <select name = "num3">
+                    {% for num in ltnum %}
+                        <option value ="{{num}}" {% if num == selectedNums.2 %}selected{% endif %}>
+                            {{num}}
+                        </option>
+                    {% endfor %}   
+                </select>
+            </div>
+            <div class="number-item">
+                <h3>네 번째 숫자</h3>
+                <select name = "num4">
+                    {% for num in ltnum %}
+                        <option value ="{{num}}" {% if num == selectedNums.3 %}selected{% endif %}>
+                            {{num}}
+                        </option>
+                    {% endfor %}   
+                </select>
+            </div>
+            <div class="number-item">
+                <h3>다섯 번째 숫자</h3>
+                <select name = "num5">
+                    {% for num in ltnum %}
+                        <option value ="{{num}}" {% if num == selectedNums.4 %}selected{% endif %}>
+                            {{num}}
+                        </option>
+                    {% endfor %}   
+                </select>
+            </div>
+            <div class="number-item">
+                <h3>여섯 번째 숫자</h3>
+                <select name = "num6">
+                    {% for num in ltnum %}
+                        <option value ="{{num}}" {% if num == selectedNums.5 %}selected{% endif %}>
+                            {{num}}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        <br>
+        <button type="submit" name="button" value="select">번호 선택</button>
+        <button type="submit" name="button" value="auto">자동 선택</button>
+    </form>
+
+    {% if msg %}
+        <p>{{ msg }}</p>
+    {% endif %}
+
+</body>
+</html>
